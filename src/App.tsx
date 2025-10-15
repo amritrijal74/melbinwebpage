@@ -155,18 +155,22 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="flex min-h-screen flex-col bg-transparent">
       {/* Show navigation only when user is logged in */}
       {currentUser && (
-        <Navigation 
-          currentPage={currentPage} 
+        <Navigation
+          currentPage={currentPage}
           onNavigate={setCurrentPage}
           currentUser={currentUser}
           onLogout={handleLogout}
           onViewClubDetails={handleViewClubDetails}
         />
       )}
-      <main>{renderPage()}</main>
+      <main className="flex-1 py-6 sm:py-8">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+          {renderPage()}
+        </div>
+      </main>
     </div>
   );
 }
